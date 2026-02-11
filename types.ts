@@ -40,9 +40,15 @@ export interface UserProfile {
   ornaments: Ornament[];
 }
 
+export type UserProfileSetter = React.Dispatch<React.SetStateAction<UserProfile>>;
+
 export interface Message {
   role: 'user' | 'model';
   text: string;
 }
 
 export type ImageSize = '1K' | '2K' | '4K';
+
+export type ViewType = 'home' | 'journal' | 'shop' | 'chat' | 'gen' | 'vault' | 'collections' | 'social';
+
+export type Theme = 'light' | 'dark';

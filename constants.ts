@@ -1,37 +1,46 @@
 
-import { Season } from './types';
+import { Season, type UserProfile } from './types';
 
-export const GET_SEASON = (): Season => {
+export function getSeason(): Season {
   const month = new Date().getMonth();
   if (month >= 2 && month <= 4) return Season.SPRING;
   if (month >= 5 && month <= 7) return Season.SUMMER;
   if (month >= 8 && month <= 10) return Season.AUTUMN;
   return Season.WINTER;
+}
+
+export const DEFAULT_USER: UserProfile = {
+  id: 'USER-777',
+  name: 'Gardener',
+  dewdrops: 500,
+  treeHealth: 85,
+  treeLevel: 1,
+  currentTreeTypeId: 'oak',
+  unlockedTreeTypes: ['oak', 'willow'],
+  ornaments: []
 };
 
-export const SEASON_COLORS = {
+interface SeasonTheme {
+  sky: string;
+  leaves: string;
+  accent: string;
+}
+
+export const SEASON_COLORS: Record<Season, { dark: SeasonTheme; light: SeasonTheme }> = {
   [Season.SPRING]: {
-    bg: 'bg-pink-50',
-    sky: 'from-blue-200 to-pink-100',
-    leaves: '#ffb7c5', // Cherry blossom
-    accent: 'text-pink-600'
+    dark: { sky: 'from-[#0a0a0f] via-[#1a0a1f] to-[#0f0a1a]', leaves: '#f9a8d4', accent: '#f472b6' },
+    light: { sky: 'from-[#fdf2f8] via-[#fce7f3] to-[#f5f3ff]', leaves: '#ec4899', accent: '#db2777' },
   },
   [Season.SUMMER]: {
-    bg: 'bg-emerald-50',
-    sky: 'from-sky-400 to-blue-200',
-    leaves: '#2d5a27', // Lush green
-    accent: 'text-emerald-700'
+    dark: { sky: 'from-[#0a0a0f] via-[#0a1a15] to-[#0a0f1a]', leaves: '#34d399', accent: '#34d399' },
+    light: { sky: 'from-[#ecfdf5] via-[#d1fae5] to-[#f0fdfa]', leaves: '#059669', accent: '#059669' },
   },
   [Season.AUTUMN]: {
-    bg: 'bg-orange-50',
-    sky: 'from-orange-200 to-amber-100',
-    leaves: '#d97706', // Burnt orange
-    accent: 'text-orange-700'
+    dark: { sky: 'from-[#0a0a0f] via-[#1a0f0a] to-[#0f0a0a]', leaves: '#fb923c', accent: '#fb923c' },
+    light: { sky: 'from-[#fff7ed] via-[#ffedd5] to-[#fef3c7]', leaves: '#ea580c', accent: '#ea580c' },
   },
   [Season.WINTER]: {
-    bg: 'bg-slate-100',
-    sky: 'from-indigo-300 to-slate-200',
-    leaves: '#e2e8f0', // Snow-covered
-    accent: 'text-indigo-800'
-  }
+    dark: { sky: 'from-[#0a0a0f] via-[#0a0a1f] to-[#0f0a1a]', leaves: '#94a3b8', accent: '#cbd5e1' },
+    light: { sky: 'from-[#f8fafc] via-[#e2e8f0] to-[#f1f5f9]', leaves: '#64748b', accent: '#475569' },
+  },
 };
